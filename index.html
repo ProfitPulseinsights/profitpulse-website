@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="UTF-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+ <meta name="description" content="ProfitPulse helps informal business owners in Nigeria track daily sales, expenses and profit without any accounting knowledge. Know your profit. Grow your business." />
+ <title>ProfitPulse, Know your profit. Grow your business.</title>
+ <link rel="preconnect" href="https://fonts.googleapis.com" />
+ <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+ <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+ <style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+   --navy: #1B2A4A;
+   --green: #1D9E75;
+   --green-light: #E8F7F2;
+   --green-mid: #9FDECE;
+   --white: #FFFFFF;
+   --off-white: #F8FAFB;
+   --gray-100: #F1F5F9;
+   --gray-300: #CBD5E1;
+   --gray-500: #64748B;
+   --gray-700: #334155;
+   --error: #EF4444;
+   --font-display: 'Plus Jakarta Sans', sans-serif;
+   --font-body: 'Inter', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+   font-family: var(--font-body);
+   color: var(--navy);
+   background: var(--white);
+   line-height: 1.6;
+   overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+   position: fixed;
+   top: 0; left: 0; right: 0;
+   z-index: 100;
+   background: rgba(255,255,255,0.95);
+   backdrop-filter: blur(12px);
+   border-bottom: 1px solid var(--gray-100);
+   padding: 0 1.5rem;
+   height: 68px;
+   display: flex;
+   align-items: center;
+   justify-content: space-between;
+  }
+
+  .nav-brand {
+   display: flex;
+   align-items: center;
+   gap: 10px;
+   text-decoration: none;
+   font-family: var(--font-display);
+   font-weight: 800;
+   font-size: 1.2rem;
+   color: var(--navy);
+  }
+
+  .nav-brand img {
+   width: 36px;
+   height: 36px;
+   object-fit: contain;
+  }
+
+  .nav-links {
+   display: flex;
+   align-items: center;
+   gap: 2rem;
+   list-style: none;
+  }
+
+  .nav-links a {
+   text-decoration: none;
+   color: var(--gray-700);
+   font-size: 0.9rem;
+   font-weight: 500;
+   transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--green); }
+
+  .nav-cta {
+   background: var(--green);
+   color: var(--white) !important;
+   padding: 0.5rem 1.25rem;
+   border-radius: 8px;
+   font-weight: 600 !important;
+   transition: background 0.2s, transform 0.15s !important;
+  }
+
+  .nav-cta:hover {
+   background: #178a64 !important;
+   transform: translateY(-1px);
+   color: var(--white) !important;
+  }
+
+  .nav-mobile-toggle {
+   display: none;
+   background: none;
+   border: none;
+   cursor: pointer;
+   color: var(--navy);
+   font-size: 1.5rem;
+  }
+
+  /* ── HERO ── */
+  .hero {
+   min-height: 100vh;
+   display: flex;
+   align-items: center;
+   background: linear-gradient(135deg, var(--navy) 0%, #243756 50%, #1a3250 100%);
+   padding: 6rem 1.5rem 4rem;
+   position: relative;
+   overflow: hidden;
+  }
+
+  .hero::before {
+   content: '';
+   position: absolute;
+   top: -20%;
+   right: -10%;
+   width: 600px;
+   height: 600px;
+   background: radial-gradient(circle, rgba(29,158,117,0.15) 0%, transparent 70%);
+   pointer-events: none;
+  }
+
+  .hero::after {
+   content: '';
+   position: absolute;
+   bottom: -10%;
+   left: -5%;
+   width: 400px;
+   height: 400px;
+   background: radial-gradient(circle, rgba(29,158,117,0.08) 0%, transparent 70%);
+   pointer-events: none;
+  }
+
+  .hero-inner {
+   max-width: 1100px;
+   margin: 0 auto;
+   display: grid;
+   grid-template-columns: 1fr 1fr;
+   gap: 4rem;
+   align-items: center;
+   width: 100%;
+   position: relative;
+   z-index: 1;
+  }
+
+  .hero-tag {
+   display: inline-flex;
+   align-items: center;
+   gap: 6px;
+   background: rgba(29,158,117,0.2);
+   border: 1px solid rgba(29,158,117,0.4);
+   color: var(--green-mid);
+   font-size: 0.78rem;
+   font-weight: 600;
+   padding: 0.35rem 0.85rem;
+   border-radius: 100px;
+   margin-bottom: 1.5rem;
+   letter-spacing: 0.03em;
+  }
+
+  .hero h1 {
+   font-family: var(--font-display);
+   font-size: clamp(2.2rem, 5vw, 3.4rem);
+   font-weight: 800;
+   color: var(--white);
+   line-height: 1.15;
+   margin-bottom: 1.25rem;
+   letter-spacing: -0.02em;
+  }
+
+  .hero h1 span {
+   color: var(--green);
+  }
+
+  .hero-desc {
+   color: rgba(255,255,255,0.72);
+   font-size: 1.05rem;
+   line-height: 1.7;
+   margin-bottom: 2.25rem;
+   max-width: 480px;
+  }
+
+  .hero-actions {
+   display: flex;
+   gap: 1rem;
+   flex-wrap: wrap;
+  }
+
+  .btn-primary {
+   background: var(--green);
+   color: var(--white);
+   padding: 0.85rem 2rem;
+   border-radius: 10px;
+   font-weight: 700;
+   font-size: 0.95rem;
+   text-decoration: none;
+   display: inline-flex;
+   align-items: center;
+   gap: 8px;
+   transition: all 0.2s;
+   border: none;
+   cursor: pointer;
+   font-family: var(--font-display);
+  }
+
+  .btn-primary:hover {
+   background: #178a64;
+   transform: translateY(-2px);
+   box-shadow: 0 8px 24px rgba(29,158,117,0.35);
+  }
+
+  .btn-outline {
+   background: transparent;
+   color: var(--white);
+   padding: 0.85rem 2rem;
+   border-radius: 10px;
+   font-weight: 600;
+   font-size: 0.95rem;
+   text-decoration: none;
+   display: inline-flex;
+   align-items: center;
+   gap: 8px;
+   transition: all 0.2s;
+   border: 1px solid rgba(255,255,255,0.3);
+   font-family: var(--font-display);
+  }
+
+  .btn-outline:hover {
+   background: rgba(255,255,255,0.1);
+   border-color: rgba(255,255,255,0.6);
+  }
+
+  /* Hero mockup */
+  .hero-visual {
+   display: flex;
+   justify-content: center;
+   align-items: center;
+  }
+
+  .phone-frame {
+   width: 280px;
+   background: #0F172A;
+   border-radius: 36px;
+   padding: 12px;
+   box-shadow: 0 40px 80px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.1);
+   position: relative;
+  }
+
+  .phone-screen {
+   background: #0F172A;
+   border-radius: 26px;
+   overflow: hidden;
+   min-height: 520px;
+  }
+
+  .phone-header {
+   background: linear-gradient(135deg, #10B981, #059669);
+   padding: 20px 16px 16px;
+  }
+
+  .phone-business {
+   display: flex;
+   align-items: center;
+   gap: 10px;
+   margin-bottom: 4px;
+  }
+
+  .phone-avatar {
+   width: 36px;
+   height: 36px;
+   background: rgba(255,255,255,0.25);
+   border-radius: 50%;
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   color: white;
+   font-weight: 700;
+   font-size: 0.9rem;
+  }
+
+  .phone-name { color: white; font-weight: 700; font-size: 0.9rem; }
+  .phone-date { color: rgba(255,255,255,0.7); font-size: 0.65rem; }
+
+  .phone-body { padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+
+  .phone-card {
+   background: #1E293B;
+   border-radius: 14px;
+   padding: 14px;
+   border: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .phone-card-label {
+   color: #94A3B8;
+   font-size: 0.6rem;
+   text-transform: uppercase;
+   letter-spacing: 0.08em;
+   margin-bottom: 6px;
+  }
+
+  .phone-card-value { font-weight: 800; font-size: 1.4rem; margin-bottom: 10px; }
+  .phone-card-value.green { color: #10B981; }
+  .phone-card-value.red { color: #EF4444; }
+
+  .phone-card-btn {
+   background: #10B981;
+   color: white;
+   border-radius: 8px;
+   padding: 8px;
+   text-align: center;
+   font-size: 0.7rem;
+   font-weight: 600;
+  }
+
+  .phone-card-btn.red-btn { background: #EF4444; }
+
+  .phone-profit-card {
+   background: #1E293B;
+   border-radius: 14px;
+   padding: 14px;
+   border: 2px solid rgba(16,185,129,0.3);
+  }
+
+  .phone-profit-value { color: #10B981; font-weight: 800; font-size: 1.4rem; }
+  .phone-profit-sub { color: #94A3B8; font-size: 0.6rem; margin-top: 4px; }
+
+  .phone-nav {
+   background: #1E293B;
+   display: flex;
+   justify-content: space-around;
+   padding: 10px 8px;
+   margin: 0 12px 12px;
+   border-radius: 14px;
+   border: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .phone-nav-item {
+   display: flex;
+   flex-direction: column;
+   align-items: center;
+   gap: 3px;
+   font-size: 0.5rem;
+   color: #64748B;
+  }
+
+  .phone-nav-item.active { color: #10B981; }
+  .phone-nav-icon { font-size: 1rem; }
+
+  /* ── PROBLEM SECTION ── */
+  .problem {
+   background: var(--off-white);
+   padding: 6rem 1.5rem;
+  }
+
+  .section-inner {
+   max-width: 1100px;
+   margin: 0 auto;
+  }
+
+  .section-eyebrow {
+   color: var(--green);
+   font-size: 0.8rem;
+   font-weight: 700;
+   letter-spacing: 0.1em;
+   text-transform: uppercase;
+   margin-bottom: 0.75rem;
+  }
+
+  .section-title {
+   font-family: var(--font-display);
+   font-size: clamp(1.8rem, 4vw, 2.6rem);
+   font-weight: 800;
+   color: var(--navy);
+   line-height: 1.2;
+   letter-spacing: -0.02em;
+   margin-bottom: 1.25rem;
+   max-width: 640px;
+  }
+
+  .section-desc {
+   color: var(--gray-500);
+   font-size: 1.05rem;
+   line-height: 1.75;
+   max-width: 580px;
+   margin-bottom: 3rem;
+  }
+
+  .pain-grid {
+   display: grid;
+   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+   gap: 1.5rem;
+  }
+
+  .pain-card {
+   background: var(--white);
+   border-radius: 16px;
+   padding: 1.75rem;
+   border: 1px solid var(--gray-100);
+   transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .pain-card:hover {
+   transform: translateY(-4px);
+   box-shadow: 0 12px 32px rgba(27,42,74,0.08);
+  }
+
+  .pain-icon {
+   font-size: 2rem;
+   margin-bottom: 1rem;
+  }
+
+  .pain-title {
+   font-family: var(--font-display);
+   font-weight: 700;
+   font-size: 1rem;
+   color: var(--navy);
+   margin-bottom: 0.5rem;
+  }
+
+  .pain-text {
+   color: var(--gray-500);
+   font-size: 0.9rem;
+   line-height: 1.65;
+  }
+
+  /* ── HOW IT WORKS ── */
+  .how {
+   padding: 6rem 1.5rem;
+   background: var(--white);
+  }
+
+  .steps {
+   display: grid;
+   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+   gap: 2rem;
+   margin-top: 3.5rem;
+   position: relative;
+  }
+
+  .step {
+   text-align: center;
+   padding: 2rem 1.5rem;
+   position: relative;
+  }
+
+  .step-number {
+   width: 56px;
+   height: 56px;
+   background: var(--green-light);
+   border-radius: 50%;
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   margin: 0 auto 1.25rem;
+   font-family: var(--font-display);
+   font-weight: 800;
+   font-size: 1.25rem;
+   color: var(--green);
+  }
+
+  .step-title {
+   font-family: var(--font-display);
+   font-weight: 700;
+   font-size: 1rem;
+   color: var(--navy);
+   margin-bottom: 0.5rem;
+  }
+
+  .step-text {
+   color: var(--gray-500);
+   font-size: 0.88rem;
+   line-height: 1.65;
+  }
+
+  /* ── FEATURES ── */
+  .features {
+   background: var(--navy);
+   padding: 6rem 1.5rem;
+  }
+
+  .features .section-title { color: var(--white); }
+  .features .section-desc { color: rgba(255,255,255,0.6); }
+  .features .section-eyebrow { color: var(--green-mid); }
+
+  .features-grid {
+   display: grid;
+   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+   gap: 1.5rem;
+   margin-top: 3.5rem;
+  }
+
+  .feature-card {
+   background: rgba(255,255,255,0.05);
+   border: 1px solid rgba(255,255,255,0.08);
+   border-radius: 20px;
+   padding: 2rem;
+   transition: background 0.2s, transform 0.2s;
+  }
+
+  .feature-card:hover {
+   background: rgba(255,255,255,0.08);
+   transform: translateY(-4px);
+  }
+
+  .feature-icon {
+   width: 52px;
+   height: 52px;
+   background: rgba(29,158,117,0.2);
+   border-radius: 14px;
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   font-size: 1.5rem;
+   margin-bottom: 1.25rem;
+  }
+
+  .feature-title {
+   font-family: var(--font-display);
+   font-weight: 700;
+   font-size: 1.05rem;
+   color: var(--white);
+   margin-bottom: 0.5rem;
+  }
+
+  .feature-text {
+   color: rgba(255,255,255,0.55);
+   font-size: 0.88rem;
+   line-height: 1.65;
+  }
+
+  .feature-tag {
+   display: inline-block;
+   margin-top: 1rem;
+   background: rgba(29,158,117,0.2);
+   color: var(--green-mid);
+   font-size: 0.72rem;
+   font-weight: 600;
+   padding: 0.25rem 0.75rem;
+   border-radius: 100px;
+  }
+
+  /* ── WHO IS IT FOR ── */
+  .who {
+   padding: 6rem 1.5rem;
+   background: var(--off-white);
+  }
+
+  .who-grid {
+   display: grid;
+   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+   gap: 1.25rem;
+   margin-top: 3rem;
+  }
+
+  .who-card {
+   background: var(--white);
+   border-radius: 16px;
+   padding: 1.5rem;
+   text-align: center;
+   border: 1px solid var(--gray-100);
+   transition: transform 0.2s;
+  }
+
+  .who-card:hover { transform: translateY(-3px); }
+  .who-emoji { font-size: 2.5rem; margin-bottom: 0.75rem; }
+
+  .who-label {
+   font-family: var(--font-display);
+   font-weight: 700;
+   font-size: 0.95rem;
+   color: var(--navy);
+   margin-bottom: 0.4rem;
+  }
+
+  .who-sub {
+   color: var(--gray-500);
+   font-size: 0.8rem;
+  }
+
+  /* ── LOAN SECTION ── */
+  .loan {
+   padding: 6rem 1.5rem;
+   background: var(--white);
+  }
+
+  .loan-inner {
+   max-width: 1100px;
+   margin: 0 auto;
+   display: grid;
+   grid-template-columns: 1fr 1fr;
+   gap: 4rem;
+   align-items: center;
+  }
+
+  .loan-tiers {
+   display: flex;
+   flex-direction: column;
+   gap: 1rem;
+  }
+
+  .loan-tier {
+   display: flex;
+   align-items: center;
+   gap: 1.25rem;
+   background: var(--off-white);
+   border-radius: 14px;
+   padding: 1.25rem 1.5rem;
+   border: 1px solid var(--gray-100);
+   transition: transform 0.2s;
+  }
+
+  .loan-tier:hover { transform: translateX(4px); }
+
+  .tier-emoji { font-size: 2rem; flex-shrink: 0; }
+
+  .tier-info { flex: 1; }
+
+  .tier-name {
+   font-family: var(--font-display);
+   font-weight: 700;
+   font-size: 0.95rem;
+   color: var(--navy);
+  }
+
+  .tier-req {
+   color: var(--gray-500);
+   font-size: 0.78rem;
+   margin-top: 2px;
+  }
+
+  .tier-amount {
+   font-family: var(--font-display);
+   font-weight: 800;
+   font-size: 1rem;
+   color: var(--green);
+   flex-shrink: 0;
+  }
+
+  /* ── CTA SECTION ── */
+  .cta-section {
+   background: linear-gradient(135deg, var(--green) 0%, #178a64 100%);
+   padding: 6rem 1.5rem;
+   text-align: center;
+   position: relative;
+   overflow: hidden;
+  }
+
+  .cta-section::before {
+   content: '';
+   position: absolute;
+   top: -50%;
+   left: -10%;
+   width: 500px;
+   height: 500px;
+   background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+  }
+
+  .cta-section h2 {
+   font-family: var(--font-display);
+   font-size: clamp(2rem, 4vw, 3rem);
+   font-weight: 800;
+   color: var(--white);
+   margin-bottom: 1rem;
+   letter-spacing: -0.02em;
+   position: relative;
+  }
+
+  .cta-section p {
+   color: rgba(255,255,255,0.8);
+   font-size: 1.05rem;
+   margin-bottom: 2.5rem;
+   position: relative;
+  }
+
+  .btn-white {
+   background: var(--white);
+   color: var(--green);
+   padding: 1rem 2.5rem;
+   border-radius: 12px;
+   font-weight: 800;
+   font-size: 1rem;
+   text-decoration: none;
+   display: inline-flex;
+   align-items: center;
+   gap: 8px;
+   transition: all 0.2s;
+   font-family: var(--font-display);
+   position: relative;
+  }
+
+  .btn-white:hover {
+   transform: translateY(-3px);
+   box-shadow: 0 12px 32px rgba(0,0,0,0.2);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+   background: var(--navy);
+   color: rgba(255,255,255,0.6);
+   padding: 3rem 1.5rem;
+  }
+
+  .footer-inner {
+   max-width: 1100px;
+   margin: 0 auto;
+   display: flex;
+   justify-content: space-between;
+   align-items: flex-start;
+   flex-wrap: wrap;
+   gap: 2rem;
+  }
+
+  .footer-brand {
+   display: flex;
+   align-items: center;
+   gap: 10px;
+   color: var(--white);
+   font-family: var(--font-display);
+   font-weight: 800;
+   font-size: 1.1rem;
+   text-decoration: none;
+   margin-bottom: 0.75rem;
+  }
+
+  .footer-brand img { width: 32px; height: 32px; object-fit: contain; }
+  .footer-tagline { font-size: 0.85rem; margin-bottom: 0.5rem; }
+  .footer-copy { font-size: 0.78rem; color: rgba(255,255,255,0.35); }
+
+  .footer-links h4 {
+   color: var(--white);
+   font-size: 0.85rem;
+   font-weight: 600;
+   margin-bottom: 1rem;
+  }
+
+  .footer-links ul { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+  .footer-links a { color: rgba(255,255,255,0.5); text-decoration: none; font-size: 0.85rem; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--green); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+   .hero-inner { grid-template-columns: 1fr; gap: 3rem; text-align: center; }
+   .hero-desc { margin: 0 auto 2rem; }
+   .hero-actions { justify-content: center; }
+   .hero-visual { order: -1; }
+   .phone-frame { width: 240px; }
+   .phone-screen { min-height: 440px; }
+   .nav-links { display: none; }
+   .nav-mobile-toggle { display: block; }
+   .loan-inner { grid-template-columns: 1fr; }
+   .footer-inner { flex-direction: column; }
+  }
+
+  @media (max-width: 480px) {
+   .hero { padding: 5rem 1rem 3rem; }
+   .problem, .how, .features, .who, .loan, .cta-section { padding: 4rem 1rem; }
+   .phone-frame { width: 210px; }
+  }
+
+  /* Smooth fade-in on scroll */
+  .fade-in {
+   opacity: 0;
+   transform: translateY(24px);
+   transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .fade-in.visible {
+   opacity: 1;
+   transform: translateY(0);
+  }
+ </style>
+</head>
+<body>
+
+ <!-- NAV -->
+ <nav>
+  <a href="#" class="nav-brand">
+   <img src="Profit_Pulse.png" alt="ProfitPulse logo" onerror="this.style.display='none'" />
+   ProfitPulse
+  </a>
+  <ul class="nav-links">
+   <li><a href="#features">Features</a></li>
+   <li><a href="#how">How it works</a></li>
+   <li><a href="#loan">Loan Access</a></li>
+   <li><a href="#contact">Contact</a></li>
+   <li><a href="https://app.profitpulseinsights.com.ng" class="nav-cta">Get Started Free</a></li>
+  </ul>
+  <button class="nav-mobile-toggle" onclick="toggleMenu(this)">☰</button>
+ </nav>
+
+ <!-- HERO -->
+ <section class="hero">
+  <div class="hero-inner">
+   <div>
+    <div class="hero-tag">🇳🇬 Built for Nigerian traders</div>
+    <h1>Know your <span>profit</span>.<br />Grow your business.</h1>
+    <p class="hero-desc">
+     Most traders run their businesses by instinct, with no clear picture of whether they are making profit at the end of each day. ProfitPulse changes that, track sales, expenses and profit in seconds. No accounting knowledge needed.
+    </p>
+    <div class="hero-actions">
+     <a href="https://app.profitpulseinsights.com.ng" class="btn-primary">Start Free Today</a>
+     <a href="#how" class="btn-outline">See how it works</a>
+    </div>
+   </div>
+
+   <!-- Phone Mockup -->
+   <div class="hero-visual">
+    <div class="phone-frame">
+     <div class="phone-screen">
+      <div class="phone-header">
+       <div class="phone-business">
+        <div class="phone-avatar">M</div>
+        <div>
+         <div class="phone-name">Mama Tee's Store</div>
+         <div class="phone-date">Saturday, July 5, 2025</div>
+        </div>
+       </div>
+      </div>
+      <div class="phone-body">
+       <div class="phone-card">
+        <div class="phone-card-label">Today's Sales</div>
+        <div class="phone-card-value green">₦47,500.00</div>
+        <div class="phone-card-btn">+ Record Sale</div>
+       </div>
+       <div class="phone-card">
+        <div class="phone-card-label">Today's Expenses</div>
+        <div class="phone-card-value red">₦18,200.00</div>
+        <div class="phone-card-btn red-btn">− Add Expense</div>
+       </div>
+       <div class="phone-profit-card">
+        <div class="phone-card-label">Today's Profit ✨</div>
+        <div class="phone-profit-value">₦29,300.00</div>
+        <div class="phone-profit-sub">Profit margin: 61.7%</div>
+       </div>
+      </div>
+      <div class="phone-nav">
+       <div class="phone-nav-item active"><span class="phone-nav-icon">🏠</span>Home</div>
+       <div class="phone-nav-item"><span class="phone-nav-icon">📦</span>Stock</div>
+       <div class="phone-nav-item"><span class="phone-nav-icon">💰</span>Sale</div>
+       <div class="phone-nav-item"><span class="phone-nav-icon">📊</span>Profit</div>
+       <div class="phone-nav-item"><span class="phone-nav-icon">🏦</span>Loan</div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <!-- PROBLEM -->
+ <section class="problem" id="problem">
+  <div class="section-inner">
+   <div class="fade-in">
+    <p class="section-eyebrow">The Problem</p>
+    <h2 class="section-title">Traders work hard but don't know if they're making money</h2>
+    <p class="section-desc">
+     Millions of informal business owners across Nigeria run their businesses from memory, recording nothing, tracking nothing. At the end of the day, they can't answer one simple question: did I make profit today?
+    </p>
+   </div>
+   <div class="pain-grid fade-in">
+    <div class="pain-card">
+     <div class="pain-icon">📒</div>
+     <div class="pain-title">No Records Kept</div>
+     <p class="pain-text">Most traders rely on memory or physical notebooks that get lost, damaged or forgotten. There is no reliable daily record of what came in and what went out.</p>
+    </div>
+    <div class="pain-card">
+     <div class="pain-icon">📉</div>
+     <div class="pain-title">No clear profit picture</div>
+     <p class="pain-text">Without tracking, traders can't tell if they are growing or shrinking. Money comes in, money goes out, but is the business actually profitable? Nobody knows.</p>
+    </div>
+    <div class="pain-card">
+     <div class="pain-icon">🏦</div>
+     <div class="pain-title">No access to credit</div>
+     <p class="pain-text">Banks and microfinance institutions require financial records to offer loans. Without records, traders are locked out of the credit they need to grow their business.</p>
+    </div>
+    <div class="pain-card">
+     <div class="pain-icon">📦</div>
+     <div class="pain-title">Stock runs out unexpectedly</div>
+     <p class="pain-text">Without inventory tracking, traders discover they've run out of popular products only when a customer asks for it, losing sales and customer trust.</p>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <!-- HOW IT WORKS -->
+ <section class="how" id="how">
+  <div class="section-inner">
+   <div class="fade-in">
+    <p class="section-eyebrow">How It Works</p>
+    <h2 class="section-title">Simple enough for any trader to use</h2>
+    <p class="section-desc">No accounting degree. No complex software. Just tap, record and know your profit in under 60 seconds.</p>
+   </div>
+   <div class="steps fade-in">
+    <div class="step">
+     <div class="step-number">1</div>
+     <div class="step-title">Sign up with your phone number</div>
+     <p class="step-text">No email address needed. Just your Nigerian phone number and a password. You are in within 30 seconds.</p>
+    </div>
+    <div class="step">
+     <div class="step-number">2</div>
+     <div class="step-title">Add your products and stock</div>
+     <p class="step-text">Enter what you sell once. Every time you buy or sell, ProfitPulse updates your stock automatically.</p>
+    </div>
+    <div class="step">
+     <div class="step-number">3</div>
+     <div class="step-title">Record sales and expenses daily</div>
+     <p class="step-text">Tap once to record a sale or expense. Takes less than 10 seconds. Your profit is calculated instantly.</p>
+    </div>
+    <div class="step">
+     <div class="step-number">4</div>
+     <div class="step-title">Watch your business grow</div>
+     <p class="step-text">See daily, weekly and monthly profit trends. Build your financial history. Qualify for business loans.</p>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <!-- FEATURES -->
+ <section class="features" id="features">
+  <div class="section-inner">
+   <div class="fade-in">
+    <p class="section-eyebrow">Features</p>
+    <h2 class="section-title">Everything a trader needs. Nothing they don't.</h2>
+    <p class="section-desc">Built specifically for informal market traders in Nigeria. Not adapted from a foreign accounting tool.</p>
+   </div>
+   <div class="features-grid fade-in">
+    <div class="feature-card">
+     <div class="feature-icon">📊</div>
+     <div class="feature-title">Instant Profit Calculation</div>
+     <p class="feature-text">Record a sale and an expense, ProfitPulse automatically calculates your net profit. No maths. No confusion.</p>
+    </div>
+    <div class="feature-card">
+     <div class="feature-icon">📦</div>
+     <div class="feature-title">Inventory Tracking</div>
+     <p class="feature-text">Know exactly how many units of each product you have remaining. Get low stock alerts before you run out.</p>
+     <span class="feature-tag">Reduces lost sales</span>
+    </div>
+    <div class="feature-card">
+     <div class="feature-icon">🏦</div>
+     <div class="feature-title">Loan Eligibility</div>
+     <p class="feature-text">Your transaction history builds a credit score that qualifies you for loans from our microfinance banking partners.</p>
+     <span class="feature-tag">Up to ₦500,000</span>
+    </div>
+    <div class="feature-card">
+     <div class="feature-icon">📸</div>
+     <div class="feature-title">Receipt Backup</div>
+     <p class="feature-text">Upload photos of your purchase receipts directly to your records. Evidence that strengthens your loan application.</p>
+    </div>
+    <div class="feature-card">
+     <div class="feature-icon">📄</div>
+     <div class="feature-title">Export Reports</div>
+     <p class="feature-text">Download your complete financial history as PDF or Excel at any time. Share with partners, banks or accountants.</p>
+    </div>
+    <div class="feature-card">
+     <div class="feature-icon">📱</div>
+     <div class="feature-title">Mobile First</div>
+     <p class="feature-text">Designed for iOS and Android. Fast, simple and built for traders on the move in the market.</p>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <!-- WHO IS IT FOR -->
+ <section class="who" id="who">
+  <div class="section-inner">
+   <div class="fade-in">
+    <p class="section-eyebrow">Who It's For</p>
+    <h2 class="section-title">Built for traders across Nigeria</h2>
+    <p class="section-desc">If you buy and sell goods or services and want to know whether your business is profitable, ProfitPulse is for you.</p>
+   </div>
+   <div class="who-grid fade-in">
+    <div class="who-card">
+     <div class="who-emoji">🛒</div>
+     <div class="who-label">Provisions Store</div>
+     <div class="who-sub">Track hundreds of products</div>
+    </div>
+    <div class="who-card">
+     <div class="who-emoji">👗</div>
+     <div class="who-label">Clothing Trader</div>
+     <div class="who-sub">Know your margins per item</div>
+    </div>
+    <div class="who-card">
+     <div class="who-emoji">🍲</div>
+     <div class="who-label">Food Seller</div>
+     <div class="who-sub">Track daily ingredients & sales</div>
+    </div>
+    <div class="who-card">
+     <div class="who-emoji">📱</div>
+     <div class="who-label">Electronics Dealer</div>
+     <div class="who-sub">Monitor high-value stock</div>
+    </div>
+    <div class="who-card">
+     <div class="who-emoji">🌾</div>
+     <div class="who-label">Farm Produce Seller</div>
+     <div class="who-sub">Track seasonal inventory</div>
+    </div>
+    <div class="who-card">
+     <div class="who-emoji">💊</div>
+     <div class="who-label">Pharmacy / Chemist</div>
+     <div class="who-sub">Never run out of stock</div>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <!-- LOAN ACCESS -->
+ <section class="loan" id="loan">
+  <div class="loan-inner">
+   <div class="fade-in">
+    <p class="section-eyebrow">Loan Access</p>
+    <h2 class="section-title">Your trading history is your collateral</h2>
+    <p class="section-desc">
+     Every sale and expense you record on ProfitPulse builds a verified financial track record. That record qualifies you for business loans from our microfinance banking partners, without the usual paperwork and collateral requirements.
+    </p>
+    <p style="color: var(--gray-500); font-size: 0.9rem; margin-top: 1rem;">
+     The more consistently you record, the higher your loan eligibility tier becomes.
+    </p>
+    <a href="https://app.profitpulseinsights.com.ng" class="btn-primary" style="margin-top: 2rem; display: inline-flex;">
+     Start Building Your Record
+    </a>
+   </div>
+   <div class="loan-tiers fade-in">
+    <div class="loan-tier">
+     <div class="tier-emoji">🥉</div>
+     <div class="tier-info">
+      <div class="tier-name">Bronze Tier</div>
+      <div class="tier-req">14 or more trading days, average daily sales of ₦5,000</div>
+     </div>
+     <div class="tier-amount">₦50,000</div>
+    </div>
+    <div class="loan-tier">
+     <div class="tier-emoji">🥈</div>
+     <div class="tier-info">
+      <div class="tier-name">Silver Tier</div>
+      <div class="tier-req">30 or more trading days, average daily sales of ₦15,000</div>
+     </div>
+     <div class="tier-amount">₦150,000</div>
+    </div>
+    <div class="loan-tier">
+     <div class="tier-emoji">🥇</div>
+     <div class="tier-info">
+      <div class="tier-name">Gold Tier</div>
+      <div class="tier-req">60 or more trading days, average daily sales of ₦30,000</div>
+     </div>
+     <div class="tier-amount">₦500,000</div>
+    </div>
+    <div style="background: var(--green-light); border-radius: 14px; padding: 1.25rem 1.5rem; border: 1px solid rgba(29,158,117,0.2);">
+     <p style="color: var(--green); font-size: 0.85rem; font-weight: 600; margin-bottom: 0.25rem;">💡 Stock value counts too</p>
+     <p style="color: var(--gray-500); font-size: 0.82rem; line-height: 1.6;">Traders with ₦50,000 or more in verified inventory also qualify, even before reaching 14 trading days.</p>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <!-- CTA -->
+ <section class="cta-section">
+  <h2>Ready to know your profit?</h2>
+  <p>Join traders across Aba and Umuahia who are taking control of their finances, completely free.</p>
+  <a href="https://app.profitpulseinsights.com.ng" class="btn-white">
+   Start Free Today
+  </a>
+ </section>
+
+ <!-- FOOTER -->
+ <footer id="contact">
+  <div class="footer-inner">
+   <div>
+    <a href="#" class="footer-brand">
+     <img src="Profit_Pulse.png" alt="ProfitPulse" onerror="this.style.display='none'" />
+     ProfitPulse
+    </a>
+    <p class="footer-tagline">Know your profit. Grow your business.</p>
+    <p style="color: rgba(255,255,255,0.45); font-size: 0.8rem; margin-bottom: 0.35rem;">📍 Umuahia, Abia State, Nigeria</p>
+    <p style="color: rgba(255,255,255,0.45); font-size: 0.8rem; margin-bottom: 0.35rem;">✉️ hello@profitpulseinsights.com.ng</p>
+    <p style="color: rgba(255,255,255,0.45); font-size: 0.8rem;">🌐 profitpulseinsights.com.ng</p>
+    <p class="footer-copy" style="margin-top: 1rem;">© 2025 ProfitPulse Insights Limited. CAC Registered.</p>
+   </div>
+   <div class="footer-links">
+    <h4>Product</h4>
+    <ul>
+     <li><a href="#features">Features</a></li>
+     <li><a href="#how">How it works</a></li>
+     <li><a href="#loan">Loan Access</a></li>
+     <li><a href="https://app.profitpulseinsights.com.ng">Sign In to App</a></li>
+    </ul>
+   </div>
+   <div class="footer-links">
+    <h4>Company</h4>
+    <ul>
+     <li><a href="#who">Who it's for</a></li>
+     <li><a href="mailto:hello@profitpulseinsights.com.ng">Contact Us</a></li>
+     <li><a href="mailto:hello@profitpulseinsights.com.ng">Partner With Us</a></li>
+     <li><a href="mailto:hello@profitpulseinsights.com.ng">Investor Relations</a></li>
+    </ul>
+   </div>
+  </div>
+ </footer>
+
+ <script>
+  // Scroll fade-in
+  const observer = new IntersectionObserver((entries) => {
+   entries.forEach(entry => {
+    if (entry.isIntersecting) {
+     entry.target.classList.add('visible');
+    }
+   });
+  }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // Mobile menu toggle
+  function toggleMenu(btn) {
+   const links = document.querySelector('.nav-links');
+   const isOpen = links.style.display === 'flex';
+   links.style.display = isOpen ? 'none' : 'flex';
+   links.style.flexDirection = 'column';
+   links.style.position = 'fixed';
+   links.style.top = '68px';
+   links.style.left = '0';
+   links.style.right = '0';
+   links.style.background = 'white';
+   links.style.padding = '1.5rem';
+   links.style.gap = '1.25rem';
+   links.style.borderBottom = '1px solid #F1F5F9';
+   links.style.zIndex = '99';
+   btn.textContent = isOpen ? '☰' : '✕';
+  }
+ </script>
+
+</body>
+</html>
